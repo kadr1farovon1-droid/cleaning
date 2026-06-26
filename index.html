@@ -6,7 +6,6 @@
 <title>Чистый дом — Клининговая служба</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
     --blue:    #1a6edb;
     --blue-lt: #e8f1fc;
@@ -21,267 +20,66 @@
     --radius:  14px;
     --shadow:  0 4px 24px rgba(26,110,219,0.10);
   }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
+  .hero { background: linear-gradient(135deg, #0f4a9c 0%, #1a6edb 60%, #2389f5 100%); color: white; padding: 48px 20px 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,0.06); top: -80px; right: -80px; }
+  .hero::after { content: ''; position: absolute; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.05); bottom: -60px; left: -40px; }
+  .hero-icon { font-size: 52px; margin-bottom: 12px; display: block; position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(24px, 6vw, 36px); font-weight: 700; letter-spacing: -0.5px; position: relative; z-index: 1; margin-bottom: 10px; }
+  .hero p { font-size: 16px; opacity: 0.85; position: relative; z-index: 1; max-width: 340px; margin: 0 auto; line-height: 1.5; }
+  .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 24px 20px 0; position: relative; z-index: 1; }
+  .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: white; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; }
 
-  .hero {
-    background: linear-gradient(135deg, #0f4a9c 0%, #1a6edb 60%, #2389f5 100%);
-    color: white;
-    padding: 48px 20px 56px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    width: 320px; height: 320px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.06);
-    top: -80px; right: -80px;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.05);
-    bottom: -60px; left: -40px;
-  }
-  .hero-icon {
-    font-size: 52px;
-    margin-bottom: 12px;
-    display: block;
-    position: relative;
-    z-index: 1;
-  }
-  .hero h1 {
-    font-size: clamp(24px, 6vw, 36px);
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    position: relative;
-    z-index: 1;
-    margin-bottom: 10px;
-  }
-  .hero p {
-    font-size: 16px;
-    opacity: 0.85;
-    position: relative;
-    z-index: 1;
-    max-width: 340px;
-    margin: 0 auto;
-    line-height: 1.5;
-  }
-  .badges {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding: 24px 20px 0;
-    position: relative;
-    z-index: 1;
-  }
-  .badge {
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.25);
-    color: white;
-    border-radius: 20px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 500;
-  }
+  .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin: -28px 16px 24px; padding: 28px 20px; position: relative; z-index: 2; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
 
-  .card {
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    margin: -28px 16px 24px;
-    padding: 28px 20px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 14px;
-  }
-
-  .services {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-  .service-card {
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 12px;
-    cursor: pointer;
-    transition: all 0.18s;
-    text-align: center;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+  .service-card { border: 2px solid var(--border); border-radius: 12px; padding: 14px 12px; cursor: pointer; transition: all 0.18s; text-align: center; user-select: none; -webkit-tap-highlight-color: transparent; }
   .service-card:active { transform: scale(0.97); }
-  .service-card.selected {
-    border-color: var(--blue);
-    background: var(--blue-lt);
-  }
-  .service-icon { font-size: 28px; margin-bottom: 6px; display: block; }
-  .service-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.3;
-  }
-  .service-price {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 3px;
-  }
+  .service-card.selected { border-color: var(--blue); background: var(--blue-lt); }
+  .service-icon { font-size: 26px; margin-bottom: 5px; display: block; }
+  .service-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .service-desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
   .service-card.selected .service-name { color: var(--blue-dk); }
+  .service-card.selected .service-desc { color: var(--blue); }
 
   .field { margin-bottom: 16px; }
-  .field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .field input, .field textarea {
-    width: 100%;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 13px 14px;
-    font-size: 16px;
-    font-family: inherit;
-    color: var(--text);
-    background: var(--white);
-    outline: none;
-    transition: border-color 0.15s;
-    -webkit-appearance: none;
-  }
-  .field input:focus, .field textarea:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(26,110,219,0.10);
-  }
-  .field input[type="date"] {
-    color: var(--text);
-  }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field textarea, .field select { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 13px 14px; font-size: 16px; font-family: inherit; color: var(--text); background: var(--white); outline: none; transition: border-color 0.15s; -webkit-appearance: none; appearance: none; }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,110,219,0.10); }
+  .field input[type="date"] { color: var(--text); }
   .field textarea { resize: none; height: 80px; line-height: 1.5; }
 
-  .btn-submit {
-    width: 100%;
-    background: var(--blue);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 17px;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
-    letter-spacing: 0.2px;
-    -webkit-tap-highlight-color: transparent;
-    font-family: inherit;
-  }
+  .select-wrap { position: relative; }
+  .select-wrap::after { content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 16px; }
+  .select-wrap select { padding-right: 36px; cursor: pointer; }
+  #other-city-wrap { margin-top: 10px; display: none; }
+
+  .btn-submit { width: 100%; background: var(--blue); color: white; border: none; border-radius: 12px; padding: 17px; font-size: 17px; font-weight: 700; cursor: pointer; transition: background 0.15s, transform 0.1s; letter-spacing: 0.2px; -webkit-tap-highlight-color: transparent; font-family: inherit; }
   .btn-submit:active { transform: scale(0.98); }
   .btn-submit:hover { background: var(--blue-dk); }
   .btn-submit:disabled { background: #a0b4d0; cursor: not-allowed; transform: none; }
 
-  .success {
-    display: none;
-    text-align: center;
-    padding: 20px 10px;
-  }
+  .success { display: none; text-align: center; padding: 20px 10px; }
   .success-icon { font-size: 56px; margin-bottom: 12px; }
   .success h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--green); }
   .success p { color: var(--muted); font-size: 15px; line-height: 1.5; }
-  .btn-back {
-    margin-top: 20px;
-    background: var(--green-lt);
-    color: var(--green);
-    border: none;
-    border-radius: 10px;
-    padding: 13px 28px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-  }
+  .btn-back { margin-top: 20px; background: var(--green-lt); color: var(--green); border: none; border-radius: 10px; padding: 13px 28px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
 
-  .error-msg {
-    display: none;
-    background: #fff0f0;
-    border: 1px solid #fcc;
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 14px;
-    color: #c0392b;
-    margin-top: 12px;
-    text-align: center;
-  }
+  .error-msg { display: none; background: #fff0f0; border: 1px solid #fcc; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #c0392b; margin-top: 12px; text-align: center; }
 
-  .loader {
-    display: inline-block;
-    width: 20px; height: 20px;
-    border: 2.5px solid rgba(255,255,255,0.4);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    vertical-align: middle;
-    margin-right: 8px;
-  }
+  .loader { display: inline-block; width: 20px; height: 20px; border: 2.5px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 8px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .how {
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    margin: 0 16px 24px;
-    padding: 24px 20px;
-  }
-  .how h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: var(--text);
-  }
-  .step {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    margin-bottom: 14px;
-  }
+  .how { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 16px 24px; padding: 24px 20px; }
+  .how h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+  .step { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
   .step:last-child { margin-bottom: 0; }
-  .step-num {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: var(--blue-lt);
-    color: var(--blue);
-    font-weight: 700;
-    font-size: 14px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-lt); color: var(--blue); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .step-text { font-size: 14px; color: var(--muted); line-height: 1.5; padding-top: 6px; }
 
-  footer {
-    text-align: center;
-    padding: 16px 20px 32px;
-    font-size: 13px;
-    color: var(--muted);
-  }
+  footer { text-align: center; padding: 16px 20px 32px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -299,28 +97,87 @@
 
 <div class="card">
   <div id="form-state">
-    <div class="section-label">Выберите вид уборки</div>
 
+    <div class="section-label">Выберите вид уборки</div>
     <div class="services">
+
+      <div class="service-card" data-value="Ежедневная уборка" onclick="selectService(this)">
+        <span class="service-icon">🌅</span>
+        <div class="service-name">Ежедневная</div>
+        <div class="service-desc">Пыль, полы, санузел, кухня</div>
+      </div>
+
       <div class="service-card" data-value="Генеральная уборка" onclick="selectService(this)">
         <span class="service-icon">🏠</span>
-        <div class="service-name">Генеральная уборка</div>
-        <div class="service-price">Полная чистка</div>
+        <div class="service-name">Генеральная</div>
+        <div class="service-desc">Полная чистка всей квартиры вглубь</div>
       </div>
-      <div class="service-card" data-value="Поддерживающая уборка" onclick="selectService(this)">
-        <span class="service-icon">✨</span>
-        <div class="service-name">Поддерживающая</div>
-        <div class="service-price">Регулярная чистка</div>
-      </div>
+
       <div class="service-card" data-value="Уборка после ремонта" onclick="selectService(this)">
         <span class="service-icon">🔨</span>
         <div class="service-name">После ремонта</div>
-        <div class="service-price">Строй мусор, пыль</div>
+        <div class="service-desc">Строй пыль, плитка, окна, мусор</div>
       </div>
+
       <div class="service-card" data-value="Мытьё окон" onclick="selectService(this)">
         <span class="service-icon">🪟</span>
         <div class="service-name">Мытьё окон</div>
-        <div class="service-price">Внутри и снаружи</div>
+        <div class="service-desc">Стёкла, рамы, подоконники</div>
+      </div>
+
+      <div class="service-card" data-value="Уборка офиса" onclick="selectService(this)">
+        <span class="service-icon">🏢</span>
+        <div class="service-name">Уборка офиса</div>
+        <div class="service-desc">Рабочие места, полы, санузлы</div>
+      </div>
+
+      <div class="service-card" data-value="Уборка квартиры" onclick="selectService(this)">
+        <span class="service-icon">🏡</span>
+        <div class="service-name">Уборка квартиры</div>
+        <div class="service-desc">Все комнаты, кухня, балкон</div>
+      </div>
+
+      <div class="service-card" data-value="Уборка дома" onclick="selectService(this)">
+        <span class="service-icon">🏘️</span>
+        <div class="service-name">Уборка дома</div>
+        <div class="service-desc">Частный дом, все этажи и двор</div>
+      </div>
+
+      <div class="service-card" data-value="Уборка гостиницы" onclick="selectService(this)">
+        <span class="service-icon">🏨</span>
+        <div class="service-name">Гостиница</div>
+        <div class="service-desc">Номера, коридоры, ресепшн</div>
+      </div>
+
+      <div class="service-card" data-value="Уборка ресторана" onclick="selectService(this)">
+        <span class="service-icon">🍽️</span>
+        <div class="service-name">Ресторан</div>
+        <div class="service-desc">Зал, кухня, санузлы, витрины</div>
+      </div>
+
+    </div>
+
+    <div class="field">
+      <label>Город</label>
+      <div class="select-wrap">
+        <select id="city" onchange="handleCityChange(this)">
+          <option value="" disabled selected>Выберите город</option>
+          <option value="Худжанд">Худжанд</option>
+          <option value="Гулистон">Гулистон (бывший Кайраккум)</option>
+          <option value="Бустон">Бустон (бывший Чкаловск)</option>
+          <option value="Гафуровский район">Гафуровский район</option>
+          <option value="Ёва">Ёва</option>
+          <option value="Душанбе">Душанбе</option>
+          <option value="Бохтар">Бохтар</option>
+          <option value="Куляб">Куляб</option>
+          <option value="Истаравшан">Истаравшан</option>
+          <option value="Пенджикент">Пенджикент</option>
+          <option value="Канибадам">Канибадам</option>
+          <option value="Другой">Другой город...</option>
+        </select>
+      </div>
+      <div id="other-city-wrap">
+        <input type="text" id="other-city" placeholder="Введите название города">
       </div>
     </div>
 
@@ -328,17 +185,25 @@
       <label>Ваше имя</label>
       <input type="text" id="name" placeholder="Например: Алишер" autocomplete="name">
     </div>
+
     <div class="field">
       <label>Номер телефона</label>
       <input type="tel" id="phone" placeholder="+992 ___ __ ____" autocomplete="tel">
     </div>
+
     <div class="field">
       <label>Адрес</label>
       <textarea id="address" placeholder="Улица, дом, квартира..."></textarea>
     </div>
+
     <div class="field">
       <label>Дата уборки</label>
       <input type="date" id="date-input">
+    </div>
+
+    <div class="field">
+      <label>Комментарий (необязательно)</label>
+      <textarea id="comment" placeholder="Пожелания, особые условия, что взять с собой..."></textarea>
     </div>
 
     <button class="btn-submit" id="submit-btn" onclick="submitForm()">
@@ -374,21 +239,33 @@
 <footer>© 2025 Чистый дом · Все права защищены</footer>
 
 <script>
-  // ⚠️ ЗАМЕНИ НА СВОЙ URL из Google Apps Script
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwPbmK0HeyOXqGPgOSFfCiGqRDcUzz1pvPK-U-568PJ_PrH-X1FvrZtQkiOGX41yncg/exec";
-
   var selectedService = "";
 
-  // Минимальная дата — сегодня
   var today = new Date().toISOString().split("T")[0];
   document.getElementById("date-input").setAttribute("min", today);
 
   function selectService(el) {
-    document.querySelectorAll(".service-card").forEach(function(c) {
-      c.classList.remove("selected");
-    });
+    document.querySelectorAll(".service-card").forEach(function(c) { c.classList.remove("selected"); });
     el.classList.add("selected");
     selectedService = el.getAttribute("data-value");
+  }
+
+  function handleCityChange(el) {
+    var wrap = document.getElementById("other-city-wrap");
+    if (el.value === "Другой") {
+      wrap.style.display = "block";
+      document.getElementById("other-city").focus();
+    } else {
+      wrap.style.display = "none";
+      document.getElementById("other-city").value = "";
+    }
+  }
+
+  function getCity() {
+    var sel = document.getElementById("city").value;
+    if (sel === "Другой") return document.getElementById("other-city").value.trim();
+    return sel;
   }
 
   function submitForm() {
@@ -396,20 +273,20 @@
     var phone   = document.getElementById("phone").value.trim();
     var address = document.getElementById("address").value.trim();
     var dateVal = document.getElementById("date-input").value;
+    var comment = document.getElementById("comment").value.trim();
+    var city    = getCity();
     var btn     = document.getElementById("submit-btn");
 
     document.getElementById("error-msg").style.display = "none";
 
-    if (!selectedService)  { showError("Пожалуйста, выберите вид уборки"); return; }
-    if (!name)             { showError("Введите ваше имя"); return; }
-    if (!phone)            { showError("Введите номер телефона"); return; }
-    if (!address)          { showError("Введите адрес"); return; }
-    if (!dateVal)          { showError("Выберите дату уборки"); return; }
+    if (!selectedService) { showError("Пожалуйста, выберите вид уборки"); return; }
+    if (!city)            { showError("Выберите или введите город"); return; }
+    if (!name)            { showError("Введите ваше имя"); return; }
+    if (!phone)           { showError("Введите номер телефона"); return; }
+    if (!address)         { showError("Введите адрес"); return; }
+    if (!dateVal)         { showError("Выберите дату уборки"); return; }
 
-    // Форматируем дату в читаемый вид: 25.06.2025
-    var dateFormatted = new Date(dateVal).toLocaleDateString("ru-RU", {
-      day: "2-digit", month: "2-digit", year: "numeric"
-    });
+    var dateFormatted = new Date(dateVal).toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
 
     btn.disabled = true;
     btn.innerHTML = '<span class="loader"></span>Отправляем...';
@@ -418,13 +295,7 @@
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name:    name,
-        phone:   phone,
-        service: selectedService,
-        address: address,
-        date:    dateFormatted
-      })
+      body: JSON.stringify({ name: name, phone: phone, service: selectedService, city: city, address: address, date: dateFormatted, comment: comment || "—" })
     })
     .then(function() {
       document.getElementById("form-state").style.display = "none";
@@ -451,9 +322,11 @@
     document.getElementById("phone").value = "";
     document.getElementById("address").value = "";
     document.getElementById("date-input").value = "";
-    document.querySelectorAll(".service-card").forEach(function(c) {
-      c.classList.remove("selected");
-    });
+    document.getElementById("comment").value = "";
+    document.getElementById("city").value = "";
+    document.getElementById("other-city").value = "";
+    document.getElementById("other-city-wrap").style.display = "none";
+    document.querySelectorAll(".service-card").forEach(function(c) { c.classList.remove("selected"); });
     selectedService = "";
     var btn = document.getElementById("submit-btn");
     btn.disabled = false;
